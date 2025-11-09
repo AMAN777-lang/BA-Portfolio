@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aman Thakur - Business Analyst</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0a2540;
+            --secondary-color: #635bff;
+            --accent-color: #00d4ff;
+            --text-dark: #1a1f36;
+            --text-light: #6b7c93;
+            --bg-light: #f7fafc;
+            --border-color: #e3e8ee;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            letter-spacing: -0.5px;
+        }
+        
+        .nav-link {
+            color: var(--text-light);
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--secondary-color);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #0a2540 0%, #1e3a5f 100%);
+            color: white;
+            padding: 6rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.5;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -1.5px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-description {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+        
+        .contact-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .contact-link {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .contact-link:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            background: white;
+            padding: 3rem 0;
+            margin-top: -3rem;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--border-color);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            letter-spacing: -1px;
+        }
+        
+        .section-subtitle {
+            color: var(--text-light);
+            font-size: 1.125rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+        }
+        
+        /* Card Styles */
+        .skill-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            height: 100%;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+        
+        .skill-card:hover {
+            border-color: var(--secondary-color);
+            box-shadow: 0 8px 30px rgba(99, 91, 255, 0.15);
+            transform: translateY(-5px);
+        }
+        
+        .skill-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .skill-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.75rem;
+        }
+        
+        .skill-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .skill-tag {
+            background: var(--bg-light);
+            color: var(--secondary-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        /* Tech Stack */
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+        
+        .tech-item {
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.25rem;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-color);
+            transition: all 0.3s;
+        }
+        
+        .tech-item:hover {
+            border-color: var(--secondary-color);
+            background: var(--bg-light);
+            transform: scale(1.05);
+        }
+        
+        /* Experience & Projects */
+        .timeline-item {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--secondary-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .timeline-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+        
+        .timeline-company {
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 1.05rem;
+        }
+        
+        .timeline-date {
+            background: var(--bg-light);
+            color: var(--secondary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .timeline-item ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .timeline-item li {
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+            position: relative;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+        
+        .timeline-item li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+        
+        .highlight {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            color: white;
+            padding: 4rem 0;
+            border-radius: 16px;
+            margin: 3rem 0;
+            text-align: center;
+        }
+        
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .btn-primary-custom {
+            background: white;
+            color: var(--secondary-color);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            border: 2px solid white;
+        }
+        
+        .btn-primary-custom:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary-custom {
+            background: transparent;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary-custom:hover {
+            background: white;
+            color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 3rem 0 2rem;
+        }
+        
+        .footer-content {
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-link:hover {
+            color: white;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.25rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .timeline-header {
+                flex-direction: column;
+            }
+        }
+        
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="#home">Aman Thakur</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="hero-content text-center">
+                <h1 class="hero-title">Aman Thakur</h1>
+                <p class="hero-subtitle">Business Analyst</p>
+                <p class="hero-description">
+                    Transforming business requirements into data-driven solutions through strategic analysis, 
+                    stakeholder collaboration, and process optimization. Specialized in bridging technical 
+                    capabilities with business objectives to drive measurable organizational growth.
+                </p>
+                <div class="contact-links">
+                    <a href="tel:+917218139774" class="contact-link">
+                        <i class="fas fa-phone"></i> +91 72181 39774
+                    </a>
+                    <a href="mailto:amanofficial159@gmail.com" class="contact-link">
+                        <i class="fas fa-envelope"></i> amanofficial159@gmail.com
+                    </a>
+                    <a href="https://linkedin.com/in/aman-thakur-61ab8621b" target="_blank" class="contact-link">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                    <a href="https://aman777-lang.github.io/AmanThakur.github.io/" target="_blank" class="contact-link">
+                        <i class="fas fa-globe"></i> Portfolio Website
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3 col-6">
+                    <div class="stat-card">
+                        <span class="stat-number">3+</span>
+                        <span class="stat-label">Years Experience</span>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card">
+                        <span class="stat-number">30%</span>
+                        <span class="stat-label">Efficiency Increase</span>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card">
+                        <span class="stat-number">18+</span>
+                        <span class="stat-label">Major Projects</span>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card">
+                        <span class="stat-number">10+</span>
+                        <span class="stat-label">Certifications</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" style="background: var(--bg-light);">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Professional Profile</h2>
+                <p class="section-subtitle mx-auto">
+                    Results-driven Analyst with proven expertise in translating complex business needs 
+                    into actionable insights and strategic solutions
+                </p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="skill-card">
+                        <p style="font-size: 1.05rem; line-height: 1.9; color: var(--text-light); margin: 0;">
+                            Analyst with <strong>3+ years of comprehensive experience</strong> in requirements 
+                            analysis, process optimization, and stakeholder management. Demonstrated expertise in 
+                            <span class="highlight">gathering and documenting business requirements</span>, 
+                            facilitating cross-functional collaboration, and delivering data-driven insights that align 
+                            with organizational objectives. Successfully improved operational efficiency by 
+                            <span class="highlight">30% through strategic analytical initiatives</span> and innovative 
+                            problem-solving approaches. Proficient in leveraging technical tools including SQL, Python, 
+                            Power BI, and Tableau to support comprehensive business analysis and decision-making processes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Competencies -->
+    <section id="skills">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Core Business Analyst Competencies</h2>
+                <p class="section-subtitle mx-auto">
+                    Strategic capabilities in business analysis, stakeholder engagement, and data-driven decision making
+                </p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h3>Requirements Analysis</h3>
+                        <p>Expert in eliciting, documenting, and managing business requirements across organizational levels. Skilled in translating stakeholder needs into clear, actionable specifications.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Elicitation</span>
+                            <span class="skill-tag">Documentation</span>
+                            <span class="skill-tag">User Stories</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fas fa-users"></i></div>
+                        <h3>Stakeholder Management</h3>
+                        <p>Proven ability to collaborate with cross-functional teams, manage expectations, and ensure alignment between business objectives and technical implementation.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Communication</span>
+                            <span class="skill-tag">Presentations</span>
+                            <span class="skill-tag">Collaboration</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>Data Analysis & Insights</h3>
+                        <p>Transform complex datasets into actionable business intelligence using advanced analytics, visualization, and statistical methodologies.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Data Mining</span>
+                            <span class="skill-tag">Trend Analysis</span>
+                            <span class="skill-tag">KPI Tracking</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fas fa-cogs"></i></div>
+                        <h3>Process Optimization</h3>
+                        <p>Identify inefficiencies and implement improvements that enhance operational performance, reduce costs, and drive continuous improvement initiatives.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Process Mapping</span>
+                            <span class="skill-tag">Gap Analysis</span>
+                            <span class="skill-tag">Workflow Design</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fas fa-bullseye"></i></div>
+                        <h3>Strategic Planning</h3>
+                        <p>Align analytical projects with organizational goals, developing roadmaps and strategies that support data-driven business growth and competitive advantage.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Business Strategy</span>
+                            <span class="skill-tag">Roadmapping</span>
+                            <span class="skill-tag">Decision Support</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fas fa-brain"></i></div>
+                        <h3>Problem Solving</h3>
+                        <p>Strong analytical mindset with ability to solve complex business challenges through logical reasoning, root cause analysis, and data-driven approaches.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Critical Thinking</span>
+                            <span class="skill-tag">Root Cause Analysis</span>
+                            <span class="skill-tag">Decision Making</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Stack -->
+    <section style="background: var(--bg-light);">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Technical Toolkit</h2>
+                <p class="section-subtitle mx-auto">
+                    Proficient in industry-standard tools supporting comprehensive business analysis and data-driven solutions
+                </p>
+            </div>
+            <div class="tech-stack">
+                <div class="tech-item">SQL</div>
+                <div class="tech-item">Python</div>
+                <div class="tech-item">Microsoft Power BI</div>
+                <div class="tech-item">Tableau</div>
+                <div class="tech-item">Microsoft Excel</div>
+                <div class="tech-item">Looker Studio</div>
+                <div class="tech-item">Minitab Solution Center </div>
+                <div class="tech-item">R Programming</div>
+                <div class="tech-item">Statistical Analysis</div>
+                <div class="tech-item">Predictive Modeling</div>
+                <div class="tech-item">Analysis of Variance</div>
+                <div class="tech-item">Design of Experiments</div>
+                <div class="tech-item">Jira</div>
+                 <div class="tech-item">Microsoft Visio</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Professional Experience</h2>
+                <p class="section-subtitle mx-auto">
+                    Track record of delivering business value through analytical excellence and stakeholder collaboration
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <div class="timeline-title">Analyst </div>
+                        <div class="timeline-company">LDS Infotech Pvt Ltd, Mumbai</div>
+                    </div>
+                    <span class="timeline-date">May 2023 - Present</span>
+                </div>
+                <ul>
+                    <li><span class="highlight">Gathered and analyzed business requirements</span> from stakeholders across QA, engineering, and operations teams to define project scope and deliverables</li>
+                    <li><span class="highlight">Facilitated cross-functional collaboration</span> ensuring alignment between business objectives and technical implementation across multiple industry verticals</li>
+                    <li>Conducted <span class="highlight">comprehensive data analysis using SQL and Python</span> to identify trends, patterns, and insights supporting strategic business decisions</li>
+                    <li>Designed and maintained <span class="highlight">interactive dashboards and KPI tracking systems</span> providing real-time performance monitoring for key stakeholders</li>
+                    <li>Delivered <span class="highlight">predictive modeling and statistical analysis</span> to forecast business trends and optimize operational processes</li>
+                    <li><span class="highlight">Trained and mentored</span> new team members on business analysis methodologies and data analysis tools</li>
+                    <li>Created <span class="highlight">detailed reports and presentations</span> effectively communicating complex analytical findings to executive leadership and non-technical stakeholders</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <div class="timeline-title"> Data Analyst (Intern)</div>
+                        <div class="timeline-company">StepUp Analytics, Remote</div>
+                    </div>
+                    <span class="timeline-date">Jun 2021 - Sep 2021</span>
+                </div>
+                <ul>
+                    <li><span class="highlight">Collaborated with cross-functional teams</span> to gather data requirements and deliver actionable insights, achieving <span class="highlight">15% operational efficiency improvement</span></li>
+                    <li>Performed <span class="highlight">comprehensive data analysis using SQL</span> to identify business trends and patterns informing strategic initiatives</li>
+                    <li>Built <span class="highlight">interactive Tableau dashboards</span> providing real-time business intelligence and enhancing decision-making processes</li>
+                    <li>Prepared <span class="highlight">detailed analytical reports</span> effectively translating complex data findings into clear business recommendations</li>
+                    <li>Supported <span class="highlight">requirement documentation and process mapping</span> activities for multiple client projects</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" style="background: var(--bg-light);">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="section-subtitle mx-auto">
+                    Demonstrating business analysis capabilities through real-world project delivery
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <div class="timeline-title">Warranty Analysis & Cost Reduction Initiative</div>
+                        <div class="timeline-company">Kia India</div>
+                    </div>
+                    <span class="timeline-date">May 2025 - Present</span>
+                </div>
+                <p style="color: var(--text-light); margin-bottom: 1rem; font-weight: 500;">
+                    <strong style="color: var(--primary-color);">Business Challenge:</strong> High warranty claim costs impacting profitability and customer satisfaction
+                </p>
+                <ul>
+                    <li><span class="highlight">Gathered requirements</span> from quality assurance, product, and customer service teams to define comprehensive analysis scope</li>
+                    <li>Conducted <span class="highlight">thorough root cause analysis</span> identifying recurring defect patterns and warranty cost drivers</li>
+                    <li>Analyzed large warranty datasets to uncover insights enabling targeted quality improvement initiatives</li>
+                    <li>Delivered <span class="highlight">actionable recommendations</span> to stakeholders for reducing warranty claims and improving product reliability</li>
+                    <li>Created <span class="highlight">executive dashboards</span> tracking warranty metrics and cost reduction progress</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <div class="timeline-title">Quality & Production Performance Dashboard</div>
+                        <div class="timeline-company">Hero MotoCorp, Thailand</div>
+                    </div>
+                    <span class="timeline-date">Apr 2025 - Jul 2025</span>
+                </div>
+                <p style="color: var(--text-light); margin-bottom: 1rem; font-weight: 500;">
+                    <strong style="color: var(--primary-color);">Business Challenge:</strong> Lack of real-time visibility into quality and production metrics
+                </p>
+                <ul>
+                    <li><span class="highlight">Collaborated with operations and quality teams</span> to identify critical KPIs and reporting requirements</li>
+                    <li>Designed comprehensive <span class="highlight">Power BI dashboards</span> tracking PPM, scrap trends, OEE, productivity, and defect rates</li>
+                    <li>Implemented <span class="highlight">real-time monitoring systems</span> for machine availability, rejections, and production breakdowns</li>
+                    <li>Facilitated <span class="highlight">data-driven decision-making</span> through intuitive visualizations of supplier ratings and straight-pass rates</li>
+                    <li>Enabled management to identify operational bottlenecks quickly and drive continuous improvement initiatives</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <div class="timeline-title">Process Optimization - Injection Molding</div>
+                        <div class="timeline-company">Jyoti World</div>
+                    </div>
+                    <span class="timeline-date">Feb 2025 - May 2025</span>
+                </div>
+                <p style="color: var(--text-light); margin-bottom: 1rem; font-weight: 500;">
+                    <strong style="color: var(--primary-color);">Business Challenge:</strong> Suboptimal injection molding process efficiency causing quality issues
+                </p>
+                <ul>
+                    <li><span class="highlight">Gathered requirements</span> from QA and engineering teams to understand process pain points and improvement opportunities</li>
+                    <li>Applied <span class="highlight">statistical methodologies</span> (DOE, ANOVA, Regression Analysis) to identify critical process parameters</li>
+                    <li>Conducted <span class="highlight">comprehensive gap analysis</span> comparing current versus optimal process performance</li>
+                    <li>Delivered <span class="highlight">data-driven recommendations</span> for process improvements resulting in measurable quality enhancements</li>
+                    <li>Collaborated with cross-functional teams to implement systematic, analytical approach to process optimization</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section>
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Education & Certifications</h2>
+                <p class="section-subtitle mx-auto">
+                    Academic foundation and professional certifications supporting business analysis excellence
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <h3>Bachelor of Science in Information Technology</h3>
+                        <p class="mb-2"><strong>Thakur Ramnarayan College</strong></p>
+                        <p class="mb-0" style="color: var(--text-light);">Mumbai University | Jun 2020 - Jul 2023</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fas fa-certificate"></i></div>
+                        <h3>Professional Certifications</h3>
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--border-color);">
+                                <strong>Predictive Analytics</strong><br>
+                                <small style="color: var(--text-light);">Minitab | Aug - Oct 2024</small>
+                            </li>
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--border-color);">
+                                <strong>Python for Data Science & AI</strong><br>
+                                <small style="color: var(--text-light);">IBM | Jul - Oct 2024</small>
+                            </li>
+                            <li style="padding: 0.5rem 0;">
+                                <strong>Statistics</strong><br>
+                                <small style="color: var(--text-light);">Minitab | Feb - Mar 2024</small>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Proposition -->
+    <section style="background: var(--bg-light);">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">What I Bring to Your Organization</h2>
+                <p class="section-subtitle mx-auto">
+                    Comprehensive business analysis capabilities backed by proven results and technical expertise
+                </p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="skill-card text-center">
+                        <div class="skill-icon mx-auto"><i class="fas fa-target"></i></div>
+                        <h3>Business-First Approach</h3>
+                        <p>Every analysis aligns with strategic objectives and delivers measurable business value and ROI</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="skill-card text-center">
+                        <div class="skill-icon mx-auto"><i class="fas fa-handshake"></i></div>
+                        <h3>Stakeholder Champion</h3>
+                        <p>Bridge technical and business teams ensuring alignment and successful project outcomes</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="skill-card text-center">
+                        <div class="skill-icon mx-auto"><i class="fas fa-chart-pie"></i></div>
+                        <h3>Data-Driven Insights</h3>
+                        <p>Transform complex data into clear, actionable recommendations that drive business decisions</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="skill-card text-center">
+                        <div class="skill-icon mx-auto"><i class="fas fa-trophy"></i></div>
+                        <h3>Proven Results</h3>
+                        <p>Delivered 15% efficiency improvements across multiple high-impact business analysis projects</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="cta-section">
+                <h2 class="cta-title">Let's Connect</h2>
+                <p style="font-size: 1.15rem; max-width: 700px; margin: 0 auto;">
+                    Open to discussing Business Analyst opportunities where I can contribute analytical expertise, 
+                    stakeholder management skills, and technical proficiency to drive organizational success.
+                </p>
+                <div class="cta-buttons">
+                    <a href="mailto:amanofficial159@gmail.com" class="btn-primary-custom">
+                        <i class="fas fa-envelope"></i> Email Me
+                    </a>
+                    <a href="tel:+91 72181 39774" class="btn-secondary-custom">
+                        <i class="fas fa-phone"></i> +91 72181 39774
+                    </a>
+                    <a href="https://linkedin.com/in/aman-thakur-61ab8621b" target="_blank" class="btn-secondary-custom">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                    <a href="https://github.com/AMAN777-lang" target="_blank" class="btn-secondary-custom">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h4 style="color: white; font-weight: 700; margin-bottom: 1rem;">Aman Thakur</h4>
+                <p>Business Analyst | Mumbai, Maharashtra, India</p>
+                <div class="footer-links">
+                    <a href="#home" class="footer-link">Home</a>
+                    <a href="#about" class="footer-link">About</a>
+                    <a href="#skills" class="footer-link">Skills</a>
+                    <a href="#experience" class="footer-link">Experience</a>
+                    <a href="#projects" class="footer-link">Projects</a>
+                    <a href="#contact" class="footer-link">Contact</a>
+                </div>
+                <p style="margin-top: 2rem; font-size: 0.9rem;">
+                    © 2025 Aman Thakur. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
